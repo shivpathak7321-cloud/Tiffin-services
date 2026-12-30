@@ -1,0 +1,6 @@
+{
+  "name": "Three Hearts Kitchen",
+  "description": "Homemade tiffin service in Bhopal — freshly cooked veg meals, Sunday specials, and daily breakfast delivered hot across Ayodhya Bypass, MP Nagar, Arera Colony, Indrapuri, Kolar Road, and BHEL.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
