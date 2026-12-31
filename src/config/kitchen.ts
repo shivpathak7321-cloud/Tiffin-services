@@ -17,6 +17,8 @@ export const BRAND_CONFIG = {
   primaryPhoneDisplay: '+91 89624 18594',
   secondaryPhoneDisplay: '+91 88230 84433',
   lunchCutoffHour: 10, // 10:00 AM cutoff
+  dinnerCutoffHour: 16, // 4:30 PM cutoff
+  dinnerCutoffMinute: 30,
   lunchCutoffLabel: '10:00 AM',
   dinnerCutoffLabel: '4:30 PM',
   kitchenTimings: {
@@ -28,10 +30,12 @@ export const BRAND_CONFIG = {
 } as const;
 
 export const MEDIA_ASSETS = {
-  heroThali: '/src/assets/images/hero_bhopal_thali_1798526530010.jpg',
-  sundaySpecial: '/src/assets/images/sunday_special_meal_1798526530221.jpg',
-  morningBreakfast: '/src/assets/images/morning_tiffin_breakfast_1798526530007.jpg',
-  steelDabba: '/src/assets/images/fresh_steel_dabba_1798526531035.jpg',
+  heroThali: '/src/assets/images/hero_bhopal_thali.webp',
+  sundaySpecial: '/src/assets/images/sunday_special_meal.webp',
+  morningBreakfast: '/src/assets/images/morning_tiffin_breakfast.webp',
+  steelDabba: '/src/assets/images/fresh_steel_dabba.webp',
+  jainComfortThali: '/src/assets/images/jain_comfort_thali.webp',
+  quickBitesSpread: '/src/assets/images/quick_bites_spread.webp',
   // Authentic real photos uploaded from Three Hearts Kitchen:
   posterTiffinService: '/assets/aistudio/IMG_027319f2-7a2f-45a4-8b4b-f391ef15e704_67055c56.webp',
   posterCafeMenu: '/assets/aistudio/IMG_8e237b41-4c36-4ae4-a1f6-8ddbe8cfc567_50f8077d.webp',
@@ -51,6 +55,28 @@ export const DELIVERY_AREAS = [
   'Piplani',
   'Govindpura',
 ] as const;
+
+export interface DeliveryAreaMeta {
+  zone: string;
+  lunchWindow: string;
+  dinnerWindow: string;
+  note: string;
+}
+
+export const DELIVERY_AREA_INFO: Record<(typeof DELIVERY_AREAS)[number], DeliveryAreaMeta> = {
+  'Ayodhya Bypass': { zone: 'Kitchen Hub', lunchWindow: '12:00 – 12:30 PM', dinnerWindow: '7:00 – 7:30 PM', note: 'Dispatched piping hot straight from our Damkheda kitchen.' },
+  'Ayodhya Nagar': { zone: 'East Zone', lunchWindow: '12:15 – 12:45 PM', dinnerWindow: '7:10 – 7:45 PM', note: 'Fastest wave alongside Ayodhya Bypass homes & hostels.' },
+  'Indrapuri': { zone: 'Student Corridor', lunchWindow: '12:25 – 1:00 PM', dinnerWindow: '7:20 – 8:00 PM', note: 'Popular daily route for LNCT, Oriental & hostel students.' },
+  'Piplani': { zone: 'East Zone', lunchWindow: '12:25 – 1:05 PM', dinnerWindow: '7:20 – 8:00 PM', note: 'Daily morning, lunch & dinner stops near Piplani Chowk.' },
+  'BHEL': { zone: 'Township Zone', lunchWindow: '12:30 – 1:10 PM', dinnerWindow: '7:25 – 8:05 PM', note: 'Reliable doorstep delivery across BHEL sectors.' },
+  'Awadhpuri': { zone: 'East Zone', lunchWindow: '12:30 – 1:10 PM', dinnerWindow: '7:30 – 8:10 PM', note: 'Frequent student & family tiffin deliveries every day.' },
+  'Govindpura': { zone: 'Industrial Hub', lunchWindow: '12:35 – 1:15 PM', dinnerWindow: '7:30 – 8:15 PM', note: 'Timed right for office & factory lunch breaks.' },
+  'MP Nagar': { zone: 'Office Hub', lunchWindow: '12:40 – 1:25 PM', dinnerWindow: '7:40 – 8:20 PM', note: 'Zone I & II desk deliveries before your 1 PM lunch break.' },
+  'Arera Colony': { zone: 'Central Zone', lunchWindow: '12:45 – 1:30 PM', dinnerWindow: '7:45 – 8:25 PM', note: 'Trusted by families & elderly households across E-sectors.' },
+  'Shahpura': { zone: 'South-Central', lunchWindow: '12:55 – 1:40 PM', dinnerWindow: '7:55 – 8:35 PM', note: 'Smooth evening & lunch delivery near Shahpura Lake.' },
+  'New Market': { zone: 'Central Zone', lunchWindow: '1:00 – 1:45 PM', dinnerWindow: '8:00 – 8:40 PM', note: 'Direct route covering TT Nagar & nearby offices.' },
+  'Kolar Road': { zone: 'South Corridor', lunchWindow: '1:05 – 1:55 PM', dinnerWindow: '8:05 – 8:50 PM', note: 'Hot insulated dispatch to Kolar Road residences.' },
+};
 
 export const DELIVERY_TIME_SLOTS = {
   lunch: ['12:00 PM – 12:45 PM', '12:45 PM – 1:30 PM', '1:30 PM – 2:15 PM'],
@@ -169,8 +195,52 @@ export const SUBSCRIPTION_PLANS: PlanDefinition[] = [
       'Priority lunch & dinner delivery slots',
       'Carry forward up to 5 paused days into next month',
     ],
-    perMealNote: '₹76 / meal',
+    perMealNote: 'From ₹74 / meal',
   },
+];
+
+export const PERSONA_PRESETS: {
+  id: 'student' | 'office' | 'family';
+  label: string;
+  slot: MealSlot;
+  recommendedPlan: PlanId;
+  summary: string;
+}[] = [
+  {
+    id: 'student',
+    label: 'Hostel / Student',
+    slot: 'both',
+    recommendedPlan: 'monthly',
+    summary: 'Lunch + Dinner at ₹74/meal with Sunday Chole Bhature & Kheer included.',
+  },
+  {
+    id: 'office',
+    label: 'Office Professional',
+    slot: 'lunch',
+    recommendedPlan: 'weekly',
+    summary: 'Desk-ready hot lunch by 1 PM with effortless WhatsApp travel pauses.',
+  },
+  {
+    id: 'family',
+    label: 'Family / Parents',
+    slot: 'dinner',
+    recommendedPlan: 'monthly',
+    summary: 'Mild-spice, less-oil or Jain dinners in sanitized steel dabba rotation.',
+  },
+];
+
+export const PLAN_COMPARISON_ROWS: {
+  feature: string;
+  trial: string;
+  weekly: string;
+  monthly: string;
+}[] = [
+  { feature: 'Roti, Dal, Sabzi, Rice, Salad, Papad & Achar', trial: 'Included', weekly: 'Included', monthly: 'Included' },
+  { feature: 'Sunday Special Meal (Kheer & Chole Bhature)', trial: 'If on Sun', weekly: 'Included', monthly: 'All 4 Included' },
+  { feature: 'Free Doorstep Delivery Across Bhopal', trial: 'Included', weekly: 'Included', monthly: 'Priority Slots' },
+  { feature: 'Jain / Low-Oil Customization Anytime', trial: 'Included', weekly: 'Included', monthly: 'Included' },
+  { feature: 'WhatsApp Pause & Carry-Forward Days', trial: '—', weekly: 'Up to 2 days', monthly: 'Up to 5 days' },
+  { feature: 'Sanitized 3-Tier Steel Dabba Rotation', trial: 'Leak-proof box', weekly: 'Leak-proof box', monthly: 'Optional Free' },
 ];
 
 export interface MealDetail {

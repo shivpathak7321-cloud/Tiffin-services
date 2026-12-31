@@ -89,7 +89,7 @@ export function OwnerExportBar() {
 
       <p className="mt-1.5 text-[12.5px] leading-relaxed text-[#5B6170]">
         Downloads one self-contained <code className="text-[#262936] font-medium">.html</code> file
-        with all 6 photos embedded and this export bar removed.
+        with all 8 photos embedded and this export bar removed.
       </p>
 
       {status && (

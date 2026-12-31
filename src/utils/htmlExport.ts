@@ -384,24 +384,20 @@ function buildStandaloneRuntimeScript(): string {
     });
   });
 
-  // FAQ Accordion
-  document.querySelectorAll('section button[aria-expanded]').forEach(function (btn) {
-    if (btn.closest('header')) return;
+  // FAQ Accordion (supports grid-row animated accordion-panel)
+  document.querySelectorAll('#faq button[aria-expanded]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var expanded = btn.getAttribute('aria-expanded') === 'true';
-      var parent = btn.parentElement;
-      if (!parent) return;
-      var body = btn.nextElementSibling;
+      var panelId = btn.getAttribute('aria-controls');
+      var body = panelId ? document.getElementById(panelId) : btn.nextElementSibling;
       var icon = btn.querySelector('svg');
       if (expanded) {
         btn.setAttribute('aria-expanded', 'false');
-        if (body) body.style.display = 'none';
+        if (body) body.setAttribute('data-open', 'false');
         if (icon) icon.style.transform = 'rotate(0deg)';
       } else {
         btn.setAttribute('aria-expanded', 'true');
-        if (body) {
-          body.style.display = 'block';
-        }
+        if (body) body.setAttribute('data-open', 'true');
         if (icon) icon.style.transform = 'rotate(180deg)';
       }
     });
